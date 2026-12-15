@@ -1,0 +1,33 @@
+{
+  "name": "Restore Loom",
+  "slug": "restore-loom",
+  "job": "Find a mutually consistent recovery point across independent exported service snapshots.",
+  "category": "Engineering and data",
+  "color": "#584299",
+  "tint": "#eeeaff",
+  "story": "An operator needs to rehearse restoring two services. A consumer snapshot recorded offset 15, but the newest surviving producer image contains only 12. An older consumer snapshot may fit.",
+  "tables": {
+    "images": "id names the image, service identifies its owner, time is its timestamp and offset is its own last published sequence.",
+    "reads": "image refers to a consumer image, producer names another service and through gives its highest consumed offset."
+  },
+  "method": "Choose one image per service in a bounded Cartesian search. Discard combinations with an unmet read. Maximize the oldest selected time then total timestamps. Show concrete conflicts in the independent newest selection.",
+  "handoff": "Give reviewers a proposed cut and newest-set conflicts. Model the loss of a chosen image and check whether any consistent alternative remains.",
+  "limits": "A necessary event constraint is not proof of recoverability. Metadata cannot verify bytes, schemas or restore procedures.",
+  "checks": "Reading 15 from 12 rules out that pair. An exact boundary is allowed. No valid set yields an explicit unresolved status.",
+  "pilot": "Compare simulated constraints with an independently reviewed recovery exercise and tally cross-service inconsistencies found.",
+  "review": {
+    "change": "Each fallback now lists the before and after image IDs and times of every service that must switch.",
+    "guide": "Filter rollback by the lost image to review correlated changes before a rehearsal.",
+    "test": "Losing a new feed image at time 7 can require the feed to move back to 5 and the index from 6 to 4.",
+    "limit": "One image loss is modeled at a time. Rechecking the replacement set is necessary after any additional loss."
+  },
+  "upgrade": {
+    "table": "fallbacks",
+    "title": "Rehearse losing each selected image",
+    "guide": "Check which selected images have no complete alternate set. For the others, read the replacement, the oldest surviving timestamp and the full set of image IDs to rehearse together.",
+    "example": "In the sample only p1 and c1 work together. Neither image has a compatible replacement.",
+    "change": "Added best consistent recovery alternatives after each single selected image is lost.",
+    "limit": "Each trial loses one file and preserves every service. Completeness depends on the read offsets supplied."
+  },
+  "tip": "Compare whole event offsets across services. A newer consumer image may depend on events absent from the newest available producer image."
+}

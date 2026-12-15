@@ -1,0 +1,59 @@
+{
+  "title": "A newer feed image arrives",
+  "note": "Add feed image p2 at time 7 with offset 16. Both index images now work with p2, giving three valid pairs overall, and the newest pair p2 and c2 wins.",
+  "input": {
+    "images": [
+      {
+        "id": "p1",
+        "service": "feed",
+        "time": 5,
+        "offset": 12
+      },
+      {
+        "id": "c2",
+        "service": "index",
+        "time": 6,
+        "offset": 8
+      },
+      {
+        "id": "c1",
+        "service": "index",
+        "time": 4,
+        "offset": 7
+      },
+      {
+        "id": "p2",
+        "service": "feed",
+        "time": 7,
+        "offset": 16
+      }
+    ],
+    "reads": [
+      {
+        "image": "c2",
+        "producer": "feed",
+        "through": 15
+      },
+      {
+        "image": "c1",
+        "producer": "feed",
+        "through": 11
+      }
+    ]
+  },
+  "table": "selected",
+  "expected": [
+    {
+      "id": "p2",
+      "service": "feed",
+      "time": 7,
+      "offset": 16
+    },
+    {
+      "id": "c2",
+      "service": "index",
+      "time": 6,
+      "offset": 8
+    }
+  ]
+}

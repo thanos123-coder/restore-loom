@@ -1,0 +1,34 @@
+{
+  "images": [
+    {
+      "id": "p1",
+      "service": "feed",
+      "time": 5,
+      "offset": 12
+    },
+    {
+      "id": "c2",
+      "service": "index",
+      "time": 6,
+      "offset": 8
+    },
+    {
+      "id": "c1",
+      "service": "index",
+      "time": 4,
+      "offset": 7
+    }
+  ],
+  "reads": [
+    {
+      "image": "c2",
+      "producer": "feed",
+      "through": 15
+    },
+    {
+      "image": "c1",
+      "producer": "feed",
+      "through": 11
+    }
+  ]
+}
